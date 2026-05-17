@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing the Ghost: Why I Wanted Miriam to Be Remembered, Not Feared — Luis De Sousa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0908;
+      --bg-card: #12100e;
+      --text: #e8e0d0;
+      --text-muted: #9a8f7e;
+      --accent: #c9643a;
+      --border: #2a2420;
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Crimson Text', Georgia, serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #e07448; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,9,8,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    nav .site-name { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 300; letter-spacing: 0.08em; color: var(--text); }
+    nav .site-name span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul li a {
+      font-family: var(--font-heading); font-size: 0.95rem; letter-spacing: 0.06em;
+      color: var(--text-muted); text-transform: uppercase;
+    }
+    nav ul li a:hover, nav ul li a.active { color: var(--text); }
+
+    /* Article Header */
+    .article-header {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12rem 2rem 4rem;
+      text-align: center;
+    }
+    .article-eyebrow {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .article-header h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+    .article-meta {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 2.5rem;
+    }
+    .article-meta .accent-text { color: var(--accent); }
+
+    /* Share Bar */
+    .share-bar {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .share-btn {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .share-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .article-rule {
+      width: 60px; height: 1px; background: var(--accent); margin: 0 auto 3rem;
+    }
+
+    /* Article Body */
+    .article-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+    .article-body p { margin-bottom: 1.6rem; color: var(--text); }
+    .article-body p:last-child { margin-bottom: 0; }
+
+    .dropcap::first-letter {
+      font-family: var(--font-heading);
+      font-size: 4.5rem;
+      font-weight: 300;
+      line-height: 0.8;
+      float: left;
+      margin: 0.05em 0.12em 0 0;
+      color: var(--accent);
+    }
+
+    /* Pull Quote */
+    blockquote {
+      border-left: 2px solid var(--accent);
+      margin: 2.5rem 0;
+      padding: 0.5rem 0 0.5rem 2rem;
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Author Bio */
+    .author-bio {
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+      padding-top: 3rem;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .author-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--accent);
+    }
+    .author-bio h4 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .author-bio p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+    .author-bio a { font-size: 0.88rem; }
+
+    /* Book Grid */
+    .books-section {
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+    .books-section h3 {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.2rem;
+    }
+    .book-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1.2rem;
+    }
+    .book-card .book-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      line-height: 1.3;
+    }
+    .book-card .book-genre {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .book-card .book-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 0.6rem;
+    }
+
+    /* Related Posts */
+    .related-section {
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+    .related-section h3 {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .related-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1.5rem;
+    }
+    .related-card .rel-category {
+      font-family: var(--font-heading);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .related-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+    .related-card h4 a { color: var(--text); }
+    .related-card h4 a:hover { color: var(--accent); }
+    .related-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0; }
+
+    /* Back Nav */
+    .back-nav {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 2rem 3rem;
+    }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+    footer a { color: var(--text-muted); }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .author-bio { grid-template-columns: 1fr; }
+      .books-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="site-name">Luis <span>De Sousa</span></div>
+  <ul>
+    <li><a href="../../index.html">Books</a></li>
+    <li><a href="../index.html">Blog</a></li>
+  </ul>
+</nav>
+
+<header class="article-header">
+  <p class="article-eyebrow">Craft Essay &nbsp;&middot;&nbsp; 4 min read</p>
+  <h1>Writing the Ghost: Why I Wanted Miriam to Be Remembered, Not Feared</h1>
+  <div class="article-meta">
+    <span>14 May 2026</span>
+    <span class="accent-text">·</span>
+    <span>The Whispers of Ravenhill Farm</span>
+  </div>
+  <div class="share-bar">
+    <button class="share-btn" onclick="window.open('https://x.com/intent/tweet?text=Writing+the+Ghost+by+Luis+De+Sousa','_blank')">X / Twitter</button>
+    <button class="share-btn" onclick="window.open('https://www.goodreads.com','_blank')">Goodreads</button>
+    <button class="share-btn" onclick="window.open('https://www.amazon.com','_blank')">Amazon</button>
+  </div>
+  <div class="article-rule"></div>
+</header>
+
+<main class="article-body">
+  <p class="dropcap">The first time Miriam appears in the book, she isn't frightening. She's standing at the foot of Claire's bed, and the thing you notice isn't her — it's the silence around her. The air doesn't get cold. No doors slam. She just looks at Claire with an expression I've never seen rendered convincingly in any ghost story: desperate, embarrassed, and a little hopeful that this time, finally, someone might actually see her.</p>
+
+  <p>I wrote that scene, or something like it, in the first week of drafting. I didn't know what I was doing yet. I didn't know the house, didn't know Claire's history, didn't know what Miriam wanted beyond the obvious. But I knew that if the first thing Miriam did was try to scare someone, the book was finished before it started.</p>
+
+  <p>The problem with ghost stories — the genre's oldest trap — is that ghosts become instruments of horror. They jump out of shadows. They scream. They throw things. And all of that can work, in the right book, in the right moment. But it's a shortcut. It uses fear as a substitute for meaning. The reader flinches, and the author mistakes that flinch for something deeper.</p>
+
+  <p>Miriam has been dead for nearly a century. Twenty-six children were locked in the coal cellar at Ravenhill Farm, and she was one of them. She was twelve years old. What I kept coming back to, in every draft, was the question no one in that village ever asked: <em>what was it like in there?</em> No one asked because they already knew. That was the whole point. The silence wasn't an absence — it was complicity. Every adult in that community chose not to know. They chose it every day for years.</p>
+
+  <p>Researching that history was difficult in ways I didn't expect. Not because the events are obscure — village complicity in child neglect and disappearance is well-documented, unfortunately — but because of what the documentation reveals about the texture of that complicity. It wasn't dramatic. It wasn't a conspiracy. It was neighbors who didn't ask questions, a farmer who was well-respected, a church that looked the other way because the alternative was uncomfortable. Ordinary people making small, quiet choices that compounded into something monstrous.</p>
+
+  <blockquote>Writing a ghost who just wants to be known required the same emotional honesty I'd want from any character — not making her a symbol, not turning her into a moral lesson, just letting her be what she is: a child who was forgotten on purpose.</blockquote>
+
+  <p>That's the thematic core of the book, and it shaped everything. Miriam doesn't haunt Ravenhill Farm because she's angry. Anger would be easier to write, and easier for a reader to process. She haunts it because she was erased — not just killed, but actively made invisible. The village didn't just fail to save her; they ensured she would never be spoken of, never be remembered, never be missed. Her ghost is the contradiction at the heart of that act. You can't kill someone and then successfully pretend they never existed. The past doesn't work that way.</p>
+
+  <p>The emotional honesty I mentioned came down to one question I kept asking myself: what would it feel like to be the one no one believes? Not the one who sees a ghost — every horror novel has that — but the one who is the ghost. The one who has been trying for decades to make someone understand that she was real, that she was there, that it happened, and who meets only blank stares and dismissals. That's not a horror story. That's a grief story. That's what Miriam is.</p>
+
+  <p>What I've come to believe, through writing this book and through reading some of the novels that do this better than I ever could — <em>Rebecca</em>, <em>The Turn of the Screw</em>, Shirley Jackson's best work — is that the most powerful ghost stories are not really about the dead at all. They're about what the living owe the dead. They're about witness. About the weight of what we choose not to see. About the cost of silence.</p>
+
+  <p>Miriam isn't frightening. She's been waiting a long time, and she's running out of patience. The horror in <em>The Whispers of Ravenhill Farm</em> isn't the ghost. It's the understanding that the village got away with it — and that getting away with something like that changes a place forever, in ways that don't wash away. The ghosts are just the residue. The real haunting is the ordinary, everyday knowledge that someone, somewhere, remembers what happened, even if no one else will say it out loud.</p>
+
+  <p>That's the book I wanted to write. I hope I got there.</p>
+
+  <!-- Author Bio -->
+  <div class="author-bio">
+    <div class="author-avatar">L</div>
+    <div>
+      <h4>Luis De Sousa</h4>
+      <p>Luis De Sousa is the author of <em>The Whispers of Ravenhill Farm</em>, <em>Echo of Grief</em>, and <em>The Foreigner</em>. He writes gothic family thrillers and literary fiction with a focus on silence, complicity, and the weight of the past. <a href="../../index.html">View all books &rarr;</a></p>
+    </div>
+  </div>
+
+  <!-- Books -->
+  <div class="books-section">
+    <h3>Books by Luis De Sousa</h3>
+    <div class="books-grid">
+      <div class="book-card">
+        <div class="book-title">The Whispers of Ravenhill Farm</div>
+        <div class="book-genre">Gothic Family Thriller</div>
+        <div class="book-desc">26 children. One coal cellar. A ghost who refuses to be forgotten.</div>
+      </div>
+      <div class="book-card">
+        <div class="book-title">Echo of Grief</div>
+        <div class="book-genre">Crime Thriller</div>
+        <div class="book-desc">A former detective. A missing daughter. The case that broke everything.</div>
+      </div>
+      <div class="book-card">
+        <div class="book-title">The Foreigner</div>
+        <div class="book-genre">Literary Fiction</div>
+        <div class="book-desc">One man's journey from Madeira to London — and what family loyalty truly costs.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Posts -->
+  <div class="related-section">
+    <h3>Related Essays</h3>
+    <div class="related-grid">
+      <div class="related-card">
+        <div class="rel-category">Origin Story</div>
+        <h4><a href="the-idea-behind-ravenhill-farm.html">The Idea Behind The Whispers of Ravenhill Farm</a></h4>
+        <p>Where did this story start? Not the plot — the emotional seed.</p>
+      </div>
+      <div class="related-card">
+        <div class="rel-category">Industry Reflection</div>
+        <h4><a href="why-gothic-fiction-matters-right-now.html">Why Gothic Fiction Is Having Its Moment</a></h4>
+        <p>The genre speaks to this moment. Here's why that matters.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="back-nav">
+  <a href="../index.html" class="back-btn">&larr; Back to Blog</a>
+</div>
+
+<footer>
+  <p>&copy; 2026 Luis De Sousa &nbsp;&middot;&nbsp; <a href="../../index.html">Back to Books</a></p>
+</footer>
+
+</body>
+</html>

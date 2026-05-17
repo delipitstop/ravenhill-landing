@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Gothic Fiction Is Having Its Moment — And Why That Matters — Luis De Sousa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0908;
+      --bg-card: #12100e;
+      --text: #e8e0d0;
+      --text-muted: #9a8f7e;
+      --accent: #c9643a;
+      --border: #2a2420;
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Crimson Text', Georgia, serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #e07448; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,9,8,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    nav .site-name { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 300; letter-spacing: 0.08em; color: var(--text); }
+    nav .site-name span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul li a {
+      font-family: var(--font-heading); font-size: 0.95rem; letter-spacing: 0.06em;
+      color: var(--text-muted); text-transform: uppercase;
+    }
+    nav ul li a:hover, nav ul li a.active { color: var(--text); }
+
+    .article-header {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12rem 2rem 4rem;
+      text-align: center;
+    }
+    .article-eyebrow {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .article-header h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+    .article-meta {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 2.5rem;
+    }
+    .article-meta .accent-text { color: var(--accent); }
+
+    .share-bar {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .share-btn {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .share-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .article-rule { width: 60px; height: 1px; background: var(--accent); margin: 0 auto 3rem; }
+
+    .article-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+    .article-body p { margin-bottom: 1.6rem; color: var(--text); }
+    .article-body p:last-child { margin-bottom: 0; }
+
+    .dropcap::first-letter {
+      font-family: var(--font-heading);
+      font-size: 4.5rem;
+      font-weight: 300;
+      line-height: 0.8;
+      float: left;
+      margin: 0.05em 0.12em 0 0;
+      color: var(--accent);
+    }
+
+    blockquote {
+      border-left: 2px solid var(--accent);
+      margin: 2.5rem 0;
+      padding: 0.5rem 0 0.5rem 2rem;
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .author-bio {
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+      padding-top: 3rem;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .author-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--accent);
+    }
+    .author-bio h4 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .author-bio p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0; }
+    .author-bio a { font-size: 0.88rem; }
+
+    .books-section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+    .books-section h3 {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.2rem; }
+    .book-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; padding: 1.2rem; }
+    .book-card .book-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 400; color: var(--text); margin-bottom: 0.3rem; line-height: 1.3; }
+    .book-card .book-genre { font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .book-card .book-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-top: 0.6rem; }
+
+    .related-section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+    .related-section h3 {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .related-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; padding: 1.5rem; }
+    .related-card .rel-category { font-family: var(--font-heading); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+    .related-card h4 { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 400; line-height: 1.3; color: var(--text); margin-bottom: 0.6rem; }
+    .related-card h4 a { color: var(--text); }
+    .related-card h4 a:hover { color: var(--accent); }
+    .related-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0; }
+
+    .back-nav { max-width: 720px; margin: 0 auto; padding: 0 2rem 3rem; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-heading); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); border: 1px solid var(--border); padding: 0.5rem 1.2rem; border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer { border-top: 1px solid var(--border); padding: 3rem 2rem; text-align: center; font-family: var(--font-heading); font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.06em; }
+    footer a { color: var(--text-muted); }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .author-bio { grid-template-columns: 1fr; }
+      .books-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="site-name">Luis <span>De Sousa</span></div>
+  <ul>
+    <li><a href="../../index.html">Books</a></li>
+    <li><a href="../index.html">Blog</a></li>
+  </ul>
+</nav>
+
+<header class="article-header">
+  <p class="article-eyebrow">Industry Reflection &nbsp;&middot;&nbsp; 3 min read</p>
+  <h1>Why Gothic Fiction Is Having Its Moment — And Why That Matters</h1>
+  <div class="article-meta">
+    <span>29 April 2026</span>
+    <span class="accent-text">·</span>
+    <span>Gothic Fiction</span>
+  </div>
+  <div class="share-bar">
+    <button class="share-btn" onclick="window.open('https://x.com/intent/tweet?text=Why+Gothic+Fiction+Is+Having+Its+Moment+by+Luis+De+Sousa','_blank')">X / Twitter</button>
+    <button class="share-btn" onclick="window.open('https://www.goodreads.com','_blank')">Goodreads</button>
+    <button class="share-btn" onclick="window.open('https://www.amazon.com','_blank')">Amazon</button>
+  </div>
+  <div class="article-rule"></div>
+</header>
+
+<main class="article-body">
+  <p class="dropcap">If you've been paying attention to what people are reading over the past two years, you don't need me to tell you that gothic fiction is everywhere. Not in the niche, genre-reader sense — in the broad, mainstream, literary prize shortlist sense. Haunted houses are selling in numbers that would make nineteenth-century publishers weep. Family secrets are the plot engine du jour. Atmosphere — that specific, dense, lingering atmospheric dread — is back at the centre of literary culture.</p>
+
+  <p>I find this interesting, and not just because it happens to be the genre I write in. I think the why matters. And I think it's worth examining, because the answer says something about the moment we're in culturally, and possibly about what readers need from fiction right now.</p>
+
+  <p>The easy explanation is that gothic fiction is escapism. Haunted houses and secret families are a way to step outside the texture of everyday anxiety. That's not wrong, exactly. But it's incomplete. Escapism explains why a book is entertaining. It doesn't explain why the genre is thriving specifically now, in this particular cultural moment, when anxiety is already the dominant emotional register of the age and you'd think readers might want something lighter. They don't. They want more of it. They want the dread to be real and earned and heavy.</p>
+
+  <blockquote>Gothic fiction is the genre that gets to say the unsayable — to put real social violence inside a ghost story and let readers grapple with it under the cover of horror.</blockquote>
+
+  <p>Here's my theory: the social issues that gothic fiction has always grappled with — class, neglect, institutional failure, the cost of silence, the way communities protect their own at the expense of the vulnerable — are not abstract historical concerns right now. They feel present. Readers are looking at the same structures that the genre investigates, and they want fiction that looks at them too. But they want that examination to happen in a frame that allows for some distance, some safety valve.</p>
+
+  <p>The cover of horror is not a trick. It's a legitimate literary technology. It creates permission — permission to sit with difficult things, to look at structures of power and complicity without the defensive reflex that realism sometimes triggers. A reader who might push back against a "message" in a contemporary literary novel will follow a ghost story willingly into the same territory, because the ghost story doesn't announce that it's going there. It just goes.</p>
+
+  <p>That's what the best gothic fiction has always done. Shirley Jackson didn't write about patriarchal violence in American domestic life — she wrote about a haunted house. But anyone who read <em>The Haunting of Hill House</em> closely knew exactly what she was writing about. Sarah Waters writes about Victorian class and sexuality through the frame of a ghost story in <em>Fingersmith</em>. The gothic wrapper is not a掩饰 — it's a method.</p>
+
+  <p>What gives me hope about this particular moment in the genre is that the best of what's being published isn't using the gothic as decoration. It's not "cozy gothic" or aesthetic gothic, all fog and candlelight with nothing at stake. The gothic novels finding widest readership now — the ones getting reviewed seriously, recommended seriously — are the ones that take the form seriously. That understand that the haunted house must mean something, that the family secrets must connect to real social structures, that atmosphere is not a substitute for theme.</p>
+
+  <p>For me, as a writer, this is the right moment to be doing what I'm doing. The Whispers of Ravenhill Farm is a book about a ghost, but it's also a book about what a community owes its most vulnerable members. It uses the conventions of gothic fiction because those conventions are the right tools for the job — not because they're fashionable. I hope that distinction shows in the work. I think it does.</p>
+
+  <p>The genre's moment isn't a trend. Trends end. What's happening feels more like a recognition: that gothic fiction, at its best, does something no other form does quite as well. It lets us look at the things we'd rather not see, by agreeing to call them ghosts.</p>
+
+  <!-- Author Bio -->
+  <div class="author-bio">
+    <div class="author-avatar">L</div>
+    <div>
+      <h4>Luis De Sousa</h4>
+      <p>Luis De Sousa is the author of <em>The Whispers of Ravenhill Farm</em>, <em>Echo of Grief</em>, and <em>The Foreigner</em>. He writes gothic family thrillers and literary fiction with a focus on silence, complicity, and the weight of the past. <a href="../../index.html">View all books &rarr;</a></p>
+    </div>
+  </div>
+
+  <!-- Books -->
+  <div class="books-section">
+    <h3>Books by Luis De Sousa</h3>
+    <div class="books-grid">
+      <div class="book-card">
+        <div class="book-title">The Whispers of Ravenhill Farm</div>
+        <div class="book-genre">Gothic Family Thriller</div>
+        <div class="book-desc">26 children. One coal cellar. A ghost who refuses to be forgotten.</div>
+      </div>
+      <div class="book-card">
+        <div class="book-title">Echo of Grief</div>
+        <div class="book-genre">Crime Thriller</div>
+        <div class="book-desc">A former detective. A missing daughter. The case that broke everything.</div>
+      </div>
+      <div class="book-card">
+        <div class="book-title">The Foreigner</div>
+        <div class="book-genre">Literary Fiction</div>
+        <div class="book-desc">One man's journey from Madeira to London — and what family loyalty truly costs.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Posts -->
+  <div class="related-section">
+    <h3>Related Essays</h3>
+    <div class="related-grid">
+      <div class="related-card">
+        <div class="rel-category">Craft Essay</div>
+        <h4><a href="why-i-write-ghosts-who-want-to-be-remembered.html">Writing the Ghost: Why Miriam Needed to Be Remembered</a></h4>
+        <p>The craft challenge of writing a ghost who isn't frightening — she's just lonely.</p>
+      </div>
+      <div class="related-card">
+        <div class="rel-category">Origin Story</div>
+        <h4><a href="the-idea-behind-ravenhill-farm.html">The Idea Behind The Whispers of Ravenhill Farm</a></h4>
+        <p>Where did this story start? Not the plot — the emotional seed.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="back-nav">
+  <a href="../index.html" class="back-btn">&larr; Back to Blog</a>
+</div>
+
+<footer>
+  <p>&copy; 2026 Luis De Sousa &nbsp;&middot;&nbsp; <a href="../../index.html">Back to Books</a></p>
+</footer>
+
+</body>
+</html>
