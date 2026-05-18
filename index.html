@@ -340,6 +340,52 @@
     }
     .author-link:hover { border-color: var(--accent); }
 
+    /* ── OTHER BOOKS ── */
+    .books-section {
+      padding: 7rem 2rem;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .books-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .book-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .book-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .book-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      line-height: 1.3;
+    }
+    .book-genre {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .book-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
     /* ── READERS LIST ── */
     .list-section {
       padding: 7rem 2rem;
@@ -562,6 +608,31 @@
           <a href="https://www.amazon.co.uk/dp/B0GYSF543G" target="_blank" rel="noopener" class="author-link">Amazon Author Page</a>
           <a href="blog/">Essays &amp; Blog &rarr;</a>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER BOOKS -->
+<section class="books-section">
+  <div class="books-inner">
+    <p class="section-label">More by Luis De Sousa</p>
+    <div class="books-grid">
+      <div class="book-card">
+        <a href="https://www.amazon.co.uk/dp/YOUR_ECHO_OF_GRIEF_ASIN" target="_blank" rel="noopener" style="display:block;text-decoration:none;">
+          <div class="book-cover" style="background:url('echo_of_grief_front.jpg') center/cover no-repeat;height:220px;border-radius:2px;margin-bottom:1rem;filter:brightness(0.9);"></div>
+          <div class="book-title">Echo of Grief</div>
+          <div class="book-genre">Crime Thriller</div>
+          <div class="book-desc">A former detective. A missing daughter. The case that broke everything.</div>
+        </a>
+      </div>
+      <div class="book-card">
+        <a href="https://www.amazon.co.uk/dp/YOUR_FOREIGNER_ASIN" target="_blank" rel="noopener" style="display:block;text-decoration:none;">
+          <div class="book-cover" style="background:url('the_foreigner_front.jpg') center/cover no-repeat;height:220px;border-radius:2px;margin-bottom:1rem;filter:brightness(0.9);"></div>
+          <div class="book-title">The Foreigner</div>
+          <div class="book-genre">Literary Fiction</div>
+          <div class="book-desc">One man's journey from Madeira to London — and what family loyalty truly costs.</div>
+        </a>
       </div>
     </div>
   </div>
