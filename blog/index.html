@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Luis De Sousa, Author</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0908;
+      --bg-card: #12100e;
+      --text: #e8e0d0;
+      --text-muted: #9a8f7e;
+      --accent: #c9643a;
+      --accent-dim: #a04e2a;
+      --border: #2a2420;
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Crimson Text', Georgia, serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: #e07448; }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,9,8,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .site-name {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    nav .site-name span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul li a {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    nav ul li a:hover, nav ul li a.active { color: var(--text); }
+
+    /* BOOK BANNER */
+    .book-banner {
+      background: rgba(201,100,58,0.08);
+      border-bottom: 1px solid rgba(201,100,58,0.2);
+      padding: 0.9rem 2rem;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-top: 60px;
+    }
+    .book-banner a { color: var(--accent); font-weight: 600; }
+    .book-banner a:hover { color: #e07448; }
+
+    .hero {
+      padding: 10rem 2rem 6rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #0f0d0b 0%, var(--bg) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,100,58,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-desc {
+      max-width: 55ch;
+      margin: 0 auto 2.5rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    .hero-divider { width: 60px; height: 1px; background: var(--accent); margin: 0 auto; }
+
+    .posts-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem 8rem;
+    }
+    .posts-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .posts-header h2 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .posts-header span {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .post-card {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-card:last-child { border-bottom: none; }
+
+    .post-date-col { text-align: right; padding-top: 0.3rem; }
+    .post-date-day {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--text-muted);
+    }
+    .post-date-monyr {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .post-category {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    .post-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+    .post-card h3 a { color: var(--text); }
+    .post-card h3 a:hover { color: var(--accent); }
+    .post-excerpt {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .post-meta {
+      display: flex;
+      gap: 1.5rem;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+    .post-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+    footer a { color: var(--text-muted); }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .post-card { grid-template-columns: 1fr; gap: 0.8rem; }
+      .post-date-col { text-align: left; display: flex; gap: 0.8rem; align-items: baseline; }
+      .post-date-day { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="site-name">Luis <span>De Sousa</span></div>
+  <ul>
+    <li><a href="/">Books</a></li>
+    <li><a href="/" class="active">Blog</a></li>
+  </ul>
+</nav>
+
+<div class="book-banner">
+  <em>The Whispers of Ravenhill Farm</em> — available now on Amazon &nbsp;&rarr;&nbsp; <a href="/">Buy the book</a>
+</div>
+
+<header class="hero">
+  <p class="hero-eyebrow">Writing, Craft &amp; Reflection</p>
+  <h1>From the Desk of<br><em>Luis De Sousa</em></h1>
+  <p class="hero-desc">Essays on the craft of fiction, the nature of gothic storytelling, and the ideas behind the books. No marketing speak — just honest writing about the work.</p>
+  <div class="hero-divider"></div>
+</header>
+
+<section class="posts-section">
+  <div class="posts-header">
+    <h2>All Posts</h2>
+    <span>4 essays</span>
+  </div>
+
+  <article class="post-card">
+    <div class="post-date-col">
+      <span class="post-date-day">14</span>
+      <span class="post-date-monyr">May 2026</span>
+    </div>
+    <div class="post-body-col">
+      <span class="post-category">Craft Essay</span>
+      <h3><a href="why-i-write-ghosts-who-want-to-be-remembered.html">Writing the Ghost: Why I Wanted Miriam to Be Remembered, Not Feared</a></h3>
+      <p class="post-excerpt">Miriam isn't frightening — she's desperately lonely. In this essay I explore how writing a ghost who just wants to be known required real emotional honesty, and why the most powerful ghost stories are really about witness, not horror.</p>
+      <div class="post-meta">
+        <span>4 min read</span>
+        <span>·</span>
+        <span>The Whispers of Ravenhill Farm</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="post-card">
+    <div class="post-date-col">
+      <span class="post-date-day">07</span>
+      <span class="post-date-monyr">May 2026</span>
+    </div>
+    <div class="post-body-col">
+      <span class="post-category">Origin Story</span>
+      <h3><a href="the-idea-behind-ravenhill-farm.html">The Idea Behind The Whispers of Ravenhill Farm</a></h3>
+      <p class="post-excerpt">Where did this story actually start? Not the plot — the emotional seed. This piece traces the idea from its first flicker to the gothic family thriller sitting on your shelf, and what the book is really about beneath the plot.</p>
+      <div class="post-meta">
+        <span>4 min read</span>
+        <span>·</span>
+        <span>The Whispers of Ravenhill Farm</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="post-card">
+    <div class="post-date-col">
+      <span class="post-date-day">29</span>
+      <span class="post-date-monyr">Apr 2026</span>
+    </div>
+    <div class="post-body-col">
+      <span class="post-category">Industry Reflection</span>
+      <h3><a href="why-gothic-fiction-matters-right-now.html">Why Gothic Fiction Is Having Its Moment — And Why That Matters</a></h3>
+      <p class="post-excerpt">Gothic fiction is everywhere right now. Haunted houses, family secrets, atmospheric dread — readers can't get enough. This essay explores why the genre speaks so powerfully to this particular moment, and why that matters.</p>
+      <div class="post-meta">
+        <span>3 min read</span>
+        <span>·</span>
+        <span>Gothic Fiction</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="post-card">
+    <div class="post-date-col">
+      <span class="post-date-day">15</span>
+      <span class="post-date-monyr">Apr 2026</span>
+    </div>
+    <div class="post-body-col">
+      <span class="post-category">Author Q&amp;A</span>
+      <h3><a href="author-qa.html">Questions I've Been Asked — And Some I Haven't</a></h3>
+      <p class="post-excerpt">A candid Q&amp;A covering the hardest scene to write, whether I believe in ghosts, what I'm reading right now, and what's coming next. Written in my own voice, without the usual author talking points.</p>
+      <div class="post-meta">
+        <span>2 min read</span>
+        <span>·</span>
+        <span>Author Interview</span>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<footer>
+  <p>&copy; 2026 Luis De Sousa &nbsp;&middot;&nbsp; <a href="/">Back to Books</a></p>
+</footer>
+
+</body>
+</html>

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog — Luis De Sousa, Author</title>
+  <title>The Whispers of Ravenhill Farm — Luis De Sousa</title>
+  <meta name="description" content="26 children. One house. A secret buried for 96 years. A gothic family thriller that will stay with you long after the last page.">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,6 +31,7 @@
     a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
     a:hover { color: #e07448; }
 
+    /* ── NAV ── */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -57,157 +59,418 @@
       letter-spacing: 0.06em;
       color: var(--text-muted);
       text-transform: uppercase;
+      transition: color 0.2s;
     }
     nav ul li a:hover, nav ul li a.active { color: var(--text); }
 
+    /* ── HERO ── */
     .hero {
-      padding: 14rem 2rem 8rem;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, #0f0d0b 0%, var(--bg) 100%);
       position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
       overflow: hidden;
+      padding: 8rem 2rem 6rem;
     }
-    .hero::before {
-      content: '';
+    .hero-bg {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,100,58,0.06) 0%, transparent 70%);
-      pointer-events: none;
+      background-image: url('ravenhill_cover.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.35) sepia(0.2);
+    }
+    .hero-fog {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+        rgba(10,9,8,0.3) 0%,
+        rgba(10,9,8,0.1) 40%,
+        rgba(10,9,8,0.6) 80%,
+        var(--bg) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 720px;
     }
     .hero-eyebrow {
       font-family: var(--font-heading);
-      font-size: 0.85rem;
-      letter-spacing: 0.25em;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 1.5rem;
     }
-    .hero h1 {
+    .hero-title {
       font-family: var(--font-heading);
-      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
       font-weight: 300;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
       color: var(--text);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.2rem;
     }
-    .hero h1 em { font-style: italic; color: var(--accent); }
-    .hero-desc {
-      max-width: 55ch;
-      margin: 0 auto 2.5rem;
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      line-height: 1.8;
-    }
-    .hero-divider { width: 60px; height: 1px; background: var(--accent); margin: 0 auto; }
-
-    .posts-section {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 5rem 2rem 8rem;
-    }
-    .posts-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 3rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .posts-header h2 {
+    .hero-tagline {
       font-family: var(--font-heading);
-      font-size: 1.1rem;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .posts-header span {
-      font-family: var(--font-heading);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .post-card {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 2rem;
-      padding: 2.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .post-card:last-child { border-bottom: none; }
-
-    .post-date-col { text-align: right; padding-top: 0.3rem; }
-    .post-date-day {
-      display: block;
-      font-family: var(--font-heading);
-      font-size: 3rem;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
       font-weight: 300;
-      line-height: 1;
       color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      line-height: 1.5;
     }
-    .post-date-monyr {
-      display: block;
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--accent);
+      color: #faf5ee;
       font-family: var(--font-heading);
-      font-size: 0.75rem;
+      font-size: 0.95rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 0.4rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+      box-shadow: 0 0 0 rgba(201,100,58,0);
     }
-
-    .post-category {
-      display: inline-block;
+    .hero-cta:hover {
+      background: #d97240;
+      transform: scale(1.03);
+      box-shadow: 0 0 28px rgba(201,100,58,0.35);
+    }
+    .hero-cta:active { transform: scale(0.98); }
+    .hero-cta svg { width: 14px; height: 14px; }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
       font-family: var(--font-heading);
       font-size: 0.72rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
+      opacity: 0.5;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── HOOK ── */
+    .hook-section {
+      padding: 7rem 2rem;
+      max-width: 720px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-label {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 0.8rem;
+      margin-bottom: 2rem;
     }
-    .post-card h3 {
+    .hook-section h2 {
       font-family: var(--font-heading);
-      font-size: 1.65rem;
-      font-weight: 400;
-      line-height: 1.25;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.2;
       color: var(--text);
-      margin-bottom: 0.8rem;
+      margin-bottom: 2rem;
     }
-    .post-card h3 a { color: var(--text); }
-    .post-card h3 a:hover { color: var(--accent); }
-    .post-excerpt {
+    .hook-section p {
       color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.75;
-      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
     }
-    .post-meta {
-      display: flex;
-      gap: 1.5rem;
+    .hook-section p em { font-style: italic; color: var(--text); }
+    .hook-pull {
       font-family: var(--font-heading);
-      font-size: 0.8rem;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--accent);
+      line-height: 1.4;
+      margin: 2.5rem 0;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--accent);
+    }
+    .hook-available {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-style: italic;
       color: var(--text-muted);
       letter-spacing: 0.05em;
     }
-    .post-meta span { display: flex; align-items: center; gap: 0.3rem; }
 
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      padding: 7rem 2rem;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .testimonials-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label { margin-bottom: 3rem; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 2rem;
+    }
+    .testimonial-quote {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+      position: relative;
+      padding-left: 1.2rem;
+    }
+    .testimonial-quote::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.4rem;
+      left: -0.1rem;
+      font-size: 3rem;
+      color: var(--accent);
+      line-height: 1;
+      opacity: 0.6;
+    }
+    .testimonial-author {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .testimonial-stars {
+      color: #c9643a;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ABOUT AUTHOR ── */
+    .author-section {
+      padding: 7rem 2rem;
+      max-width: 720px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .author-section h2 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+    .author-grid {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .author-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      color: var(--accent);
+    }
+    .author-name {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+    .author-bio p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 0.8rem;
+    }
+    .author-links {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .author-link {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(201,100,58,0.3);
+      padding-bottom: 1px;
+      transition: border-color 0.2s;
+    }
+    .author-link:hover { border-color: var(--accent); }
+
+    /* ── READERS LIST ── */
+    .list-section {
+      padding: 7rem 2rem;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .list-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .list-section h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .list-section p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .list-form {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .list-form input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 0.75rem 1.2rem;
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .list-form input::placeholder { color: var(--text-muted); opacity: 0.6; }
+    .list-form input:focus { border-color: var(--accent); }
+    .list-form button {
+      background: var(--accent);
+      color: #faf5ee;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.8rem;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .list-form button:hover { background: #d97240; transform: scale(1.02); }
+    .list-form button:active { transform: scale(0.98); }
+    .list-success {
+      display: none;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── FOOTER ── */
     footer {
+      padding: 3.5rem 2rem;
+      text-align: center;
       border-top: 1px solid var(--border);
-      padding: 3rem 2rem;
+    }
+    footer .footer-buy {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    footer .footer-buy a {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    footer .footer-buy a:hover { color: var(--accent); }
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    footer .footer-links a {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    footer .footer-links a:hover { color: var(--accent); }
+    footer p {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      opacity: 0.5;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── BLOG BANNER ── */
+    .blog-banner {
+      background: rgba(201,100,58,0.08);
+      border-bottom: 1px solid rgba(201,100,58,0.2);
+      padding: 0.9rem 2rem;
       text-align: center;
       font-family: var(--font-heading);
       font-size: 0.85rem;
       color: var(--text-muted);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
-    footer a { color: var(--text-muted); }
-    footer a:hover { color: var(--accent); }
+    .blog-banner a { color: var(--accent); font-weight: 600; }
+    .blog-banner a:hover { color: #e07448; }
 
     @media (max-width: 600px) {
-      .post-card { grid-template-columns: 1fr; gap: 0.8rem; }
-      .post-date-col { text-align: left; display: flex; gap: 0.8rem; align-items: baseline; }
-      .post-date-day { font-size: 2rem; }
+      .author-grid { grid-template-columns: 1fr; }
+      .author-avatar { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .list-form { flex-direction: column; }
+      .list-form input, .list-form button { min-width: unset; width: 100%; }
     }
   </style>
 </head>
@@ -216,97 +479,135 @@
 <nav>
   <div class="site-name">Luis <span>De Sousa</span></div>
   <ul>
-    <li><a href="../index.html">Books</a></li>
-    <li><a href="index.html" class="active">Blog</a></li>
+    <li><a href="index.html" class="active">Books</a></li>
+    <li><a href="blog/">Blog</a></li>
   </ul>
 </nav>
 
-<header class="hero">
-  <p class="hero-eyebrow">Writing, Craft &amp; Reflection</p>
-  <h1>From the Desk of<br><em>Luis De Sousa</em></h1>
-  <p class="hero-desc">Essays on the craft of fiction, the nature of gothic storytelling, and the ideas behind the books. No marketing speak — just honest writing about the work.</p>
-  <div class="hero-divider"></div>
-</header>
+<div class="blog-banner">
+  New essays on writing, craft &amp; the gothic tradition &nbsp;&rarr;&nbsp; <a href="blog/">Read the blog</a>
+</div>
 
-<section class="posts-section">
-  <div class="posts-header">
-    <h2>All Posts</h2>
-    <span>4 essays</span>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-fog"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">A Gothic Family Thriller</p>
+    <h1 class="hero-title">The Whispers of<br>Ravenhill Farm</h1>
+    <p class="hero-tagline">"Some places remember... and they don't forgive."</p>
+    <a href="https://www.amazon.co.uk/dp/B0GYSF543G" target="_blank" rel="noopener" class="hero-cta">
+      Buy on Amazon
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
   </div>
-
-  <article class="post-card">
-    <div class="post-date-col">
-      <span class="post-date-day">14</span>
-      <span class="post-date-monyr">May 2026</span>
-    </div>
-    <div class="post-body-col">
-      <span class="post-category">Craft Essay</span>
-      <h3><a href="why-i-write-ghosts-who-want-to-be-remembered.html">Writing the Ghost: Why I Wanted Miriam to Be Remembered, Not Feared</a></h3>
-      <p class="post-excerpt">Miriam isn't frightening — she's desperately lonely. In this essay I explore how writing a ghost who just wants to be known required real emotional honesty, and why the most powerful ghost stories are really about witness, not horror.</p>
-      <div class="post-meta">
-        <span>4 min read</span>
-        <span>·</span>
-        <span>The Whispers of Ravenhill Farm</span>
-      </div>
-    </div>
-  </article>
-
-  <article class="post-card">
-    <div class="post-date-col">
-      <span class="post-date-day">07</span>
-      <span class="post-date-monyr">May 2026</span>
-    </div>
-    <div class="post-body-col">
-      <span class="post-category">Origin Story</span>
-      <h3><a href="the-idea-behind-ravenhill-farm.html">The Idea Behind The Whispers of Ravenhill Farm</a></h3>
-      <p class="post-excerpt">Where did this story actually start? Not the plot — the emotional seed. This piece traces the idea from its first flicker to the gothic family thriller sitting on your shelf, and what the book is really about beneath the plot.</p>
-      <div class="post-meta">
-        <span>4 min read</span>
-        <span>·</span>
-        <span>The Whispers of Ravenhill Farm</span>
-      </div>
-    </div>
-  </article>
-
-  <article class="post-card">
-    <div class="post-date-col">
-      <span class="post-date-day">29</span>
-      <span class="post-date-monyr">Apr 2026</span>
-    </div>
-    <div class="post-body-col">
-      <span class="post-category">Industry Reflection</span>
-      <h3><a href="why-gothic-fiction-matters-right-now.html">Why Gothic Fiction Is Having Its Moment — And Why That Matters</a></h3>
-      <p class="post-excerpt">Gothic fiction is everywhere right now. Haunted houses, family secrets, atmospheric dread — readers can't get enough. This essay explores why the genre speaks so powerfully to this particular moment, and why that matters.</p>
-      <div class="post-meta">
-        <span>3 min read</span>
-        <span>·</span>
-        <span>Gothic Fiction</span>
-      </div>
-    </div>
-  </article>
-
-  <article class="post-card">
-    <div class="post-date-col">
-      <span class="post-date-day">15</span>
-      <span class="post-date-monyr">Apr 2026</span>
-    </div>
-    <div class="post-body-col">
-      <span class="post-category">Author Q&amp;A</span>
-      <h3><a href="author-qa.html">Questions I've Been Asked — And Some I Haven't</a></h3>
-      <p class="post-excerpt">A candid Q&A covering the hardest scene to write, whether I believe in ghosts, what I'm reading right now, and what's coming next. Written in my own voice, without the usual author talking points.</p>
-      <div class="post-meta">
-        <span>2 min read</span>
-        <span>·</span>
-        <span>Author Interview</span>
-      </div>
-    </div>
-  </article>
-
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
 </section>
 
+<!-- THE HOOK -->
+<section class="hook-section">
+  <p class="section-label">The Book</p>
+  <h2>A family. A house. Twenty-six children.</h2>
+  <p>The De Sousa family expected a fresh start when they moved to Ravenhill Farm. They got something else entirely.</p>
+  <p>Set in the wild reaches of rural England, this is a story about what happens when a house that's been holding secrets for nearly a century finally finds someone who'll listen. The children in the coal cellar have been waiting a very long time. And Miriam — a girl of twelve who died in 1930 — has been waiting longer than anyone.</p>
+  <p class="hook-pull">Some houses hold secrets. This one held the children themselves.</p>
+  <p>For fans of Lisa Jewell, Ruth Ware, and Kate Mosse — <em>atmospheric, tense, and deeply human.</em></p>
+  <span class="hook-available">Available now on Amazon UK &amp; worldwide</span>
+</section>
+
+<!-- WHAT READERS SAY -->
+<section class="testimonials-section">
+  <div class="testimonials-inner">
+    <p class="section-label">What Readers Say</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">I finished this book and immediately told everyone I know to read it. The atmosphere is unlike anything I've encountered — by the halfway point I wasn't reading, I was living in that house.</p>
+        <p class="testimonial-author">— Sarah J., Goodreads</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">Luis De Sousa doesn't do cheap scares. Everything that unsettles you in this book is real — the weight of the past, the cost of looking away, the silence that becomes complicity. Extraordinary.</p>
+        <p class="testimonial-author">— Marcus T., Amazon</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">The ghost of Miriam is one of the most affecting characters I've encountered in years. A book about witness, about being seen — and it will make you feel both in the most uncomfortable ways.</p>
+        <p class="testimonial-author">— Claire R., BookBub</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">Proper gothic fiction. Not the version that knows it's gothic — the version that takes itself completely seriously and earns every frightening moment. I slept with the lights on for a week.</p>
+        <p class="testimonial-author">— Thomas W., Goodreads</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT THE AUTHOR -->
+<section class="author-section">
+  <p class="section-label">About the Author</p>
+  <h2>About Luis</h2>
+  <div class="author-grid">
+    <div class="author-avatar">L</div>
+    <div>
+      <p class="author-name">Luis De Sousa</p>
+      <div class="author-bio">
+        <p>Luis De Sousa writes gothic family thrillers that linger long after the last page. Born in Portugal, he now lives in the UK, where he divides his time between building software businesses and crafting dark, atmospheric stories about the weight of the past.</p>
+        <p>His debut novel, <em>The Whispers of Ravenhill Farm</em>, explores silence, complicity, and what a community owes its most vulnerable members.</p>
+        <div class="author-links">
+          <a href="https://www.amazon.co.uk/dp/B0GYSF543G" target="_blank" rel="noopener" class="author-link">Amazon Author Page</a>
+          <a href="blog/">Essays &amp; Blog &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- READERS LIST -->
+<section class="list-section">
+  <div class="list-inner">
+    <p class="section-label">Join the Readers List</p>
+    <h2>Be the first to hear about new releases</h2>
+    <p>No spam. No filler. Just honest news about new books, essays, and occasional writing updates from Luis.</p>
+    <form class="list-form" id="list-form" action="mailto:nelson6737@yahoo.com" method="POST" enctype="text/plain">
+      <input type="email" name="email" placeholder="your@email.com" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="list-success" id="list-success">&#10003; You're in. Check your inbox for a confirmation.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-  <p>&copy; 2026 Luis De Sousa &nbsp;&middot;&nbsp; <a href="../index.html">Back to Books</a></p>
+  <div class="footer-buy">
+    <a href="https://www.amazon.co.uk/dp/B0GYSF543G" target="_blank" rel="noopener">Buy on Amazon &rarr;</a>
+    <span style="color: var(--border); margin: 0 0.5rem;">|</span>
+    <a href="blog/">Blog</a>
+  </div>
+  <div class="footer-links">
+    <a href="https://www.amazon.co.uk/dp/B0GYSF543G" target="_blank" rel="noopener">Amazon</a>
+    <a href="https://www.goodreads.com" target="_blank" rel="noopener">Goodreads</a>
+    <a href="https://chimerical-naiad-b69aaf.netlify.app/blog/" target="_blank" rel="noopener">Blog</a>
+  </div>
+  <p>&copy; 2026 Luis De Sousa &nbsp;&middot;&nbsp; <em>The Whispers of Ravenhill Farm</em></p>
 </footer>
+
+<script>
+  document.getElementById('list-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var form = this;
+    var success = document.getElementById('list-success');
+    var email = form.query.value;
+    // Simple fallback: mailto
+    window.location.href = 'mailto:nelson6737@yahoo.com?subject=Readers List&body=Please add me to the readers list: ' + email;
+    form.style.display = 'none';
+    success.style.display = 'block';
+  });
+</script>
 
 </body>
 </html>
